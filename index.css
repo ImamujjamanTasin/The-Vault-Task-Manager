@@ -1,0 +1,586 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    /* Retro Vintage Color Palette */
+    --bg-color: #fdf0d5;           /* Creamy paper background */
+    --primary-text-color: #3a2c1b;   /* Warm brown */
+    --secondary-text-color: #7d6b4a;  /* Muted olive brown */
+    --bg-button-color: #e6d5b8;       /* Vintage cream */
+    --del-button-color: #b84a3a;       /* Rustic red */
+    --column-bg: #f5e9d8;              /* Light parchment */
+    --task-bg: #fff7e8;                 /* Off-white paper */
+    --border-color: #cbae8c;            /* Aged border */
+    --accent-color: #c87941;            /* Warm terracotta */
+    --shadow-color: rgba(90, 60, 30, 0.15);
+    
+    /* Padding Variables */
+    --nav-padding: 20px 40px;
+    --section-padding: 20px 40px;
+    --padding-s: 6px;
+    --padding-m: 12px;
+    --padding-l: 18px;
+    --padding-xl: 24px;
+    --padding-2xl: 30px;
+    --padding-3xl: 36px;
+
+    /* Border Radius - Slightly less round for vintage feel */
+    --border-radius-s: 3px;
+    --border-radius-m: 6px;
+    --border-radius-l: 9px;
+    --border-radius-xl: 12px;
+}
+
+html {
+    font-family: 'Courier New', 'IBM Plex Mono', 'Cutive Mono', monospace;
+    font-size: 16px;
+}
+
+html, body {
+    height: 100%;
+    width: 100%;
+    background: var(--bg-color);
+    background-image: 
+        linear-gradient(45deg, rgba(203, 174, 140, 0.1) 25%, transparent 25%),
+        linear-gradient(-45deg, rgba(203, 174, 140, 0.1) 25%, transparent 25%);
+    background-size: 20px 20px;
+}
+
+main {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ===== NAVIGATION - Retro Terminal Style ===== */
+nav {
+    padding: var(--nav-padding);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    border-bottom: 3px double var(--border-color);
+    background: var(--bg-color);
+    position: relative;
+}
+
+nav::before {
+    content: "⚡";
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--accent-color);
+    font-size: 1.2rem;
+    opacity: 0.5;
+}
+
+nav::after {
+    content: "";
+    position: absolute;
+    bottom: -3px;
+    left: 20px;
+    right: 20px;
+    height: 1px;
+    background: repeating-linear-gradient(90deg, var(--border-color) 0px, var(--border-color) 4px, transparent 4px, transparent 8px);
+}
+
+nav .left {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--primary-text-color);
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    text-shadow: 3px 3px 0 var(--border-color);
+    margin-left: 30px;
+    font-family: 'Courier New', monospace;
+    position: relative;
+}
+
+nav .left::before {
+    content: "[";
+    position: absolute;
+    left: -15px;
+    color: var(--accent-color);
+}
+
+nav .left::after {
+    content: "]";
+    position: absolute;
+    right: -15px;
+    color: var(--accent-color);
+}
+
+nav button {
+    background: var(--bg-button-color);
+    border: 2px solid var(--border-color);
+    color: var(--primary-text-color);
+    padding: var(--padding-m) var(--padding-l);
+    cursor: pointer;
+    font-size: 1rem;
+    font-family: 'Courier New', monospace;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    box-shadow: 4px 4px 0 var(--border-color);
+    transition: all 0.2s ease;
+    position: relative;
+}
+
+nav button:hover {
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0 var(--border-color);
+    background: #dccdb4;
+}
+
+nav button:active {
+    transform: translate(4px, 4px);
+    box-shadow: none;
+}
+
+/* ===== BOARD SECTION ===== */
+section {
+    padding: var(--section-padding);
+    display: flex;
+    justify-content: space-between;
+    flex-grow: 1;
+    gap: var(--padding-3xl);
+}
+
+section .task-column {
+    flex: 1;
+    background: var(--column-bg);
+    border: 2px solid var(--border-color);
+    border-radius: var(--border-radius-m);
+    padding: var(--padding-xl);
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    min-height: 200px;
+    max-height: 100%;
+    overflow-y: auto;
+    box-shadow: 8px 8px 0 var(--shadow-color);
+    position: relative;
+}
+
+section .task-column::before {
+    content: "";
+    position: absolute;
+    top: 5px;
+    left: 5px;
+    right: -5px;
+    bottom: -5px;
+    background: transparent;
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-m);
+    z-index: -1;
+    opacity: 0.3;
+}
+
+section .task-column.hover-over {
+    border: 2px dashed var(--accent-color);
+    background: #efe1d0;
+    transform: scale(1.01);
+    box-shadow: 12px 12px 0 var(--shadow-color);
+}
+
+section .task-column .heading {
+    font-size: 1.1rem;
+    margin-bottom: var(--padding-l);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 10px;
+    border-bottom: 2px dotted var(--border-color);
+    position: sticky;
+    top: 0;
+    background: var(--column-bg);
+    z-index: 5;
+    font-family: 'Courier New', monospace;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+section .task-column .heading .left {
+    font-weight: 700;
+    color: var(--primary-text-color);
+    position: relative;
+    padding-left: 15px;
+}
+
+section .task-column .heading .left::before {
+    content: "►";
+    position: absolute;
+    left: -5px;
+    color: var(--accent-color);
+    font-size: 0.8rem;
+}
+
+section .task-column .heading .right {
+    background: var(--bg-button-color);
+    border: 1px solid var(--border-color);
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: bold;
+    box-shadow: inset 2px 2px 2px rgba(0,0,0,0.1);
+}
+
+/* ===== TASK CARDS - Vintage Paper Style ===== */
+section .task-column .task {
+    background: var(--task-bg);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-s);
+    padding: var(--padding-m);
+    display: flex;
+    flex-direction: column;
+    cursor: grab;
+    margin-top: 12px;
+    box-shadow: 3px 3px 0 var(--border-color);
+    transition: all 0.2s ease;
+    position: relative;
+}
+
+section .task-column .task::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(45deg, transparent 50%, rgba(203, 174, 140, 0.1) 50%);
+    background-size: 4px 4px;
+    pointer-events: none;
+    border-radius: var(--border-radius-s);
+}
+
+section .task-column .task:active {
+    cursor: grabbing;
+    opacity: 0.9;
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0 var(--border-color);
+}
+
+section .task-column .task:hover {
+    transform: translate(-1px, -1px);
+    box-shadow: 5px 5px 0 var(--border-color);
+    background: #fffcf0;
+}
+
+section .task-column .task h2 {
+    font-size: 1.2rem;
+    margin-bottom: 5px;
+    color: var(--primary-text-color);
+    font-weight: 700;
+    font-family: 'Courier New', monospace;
+    border-left: 3px solid var(--accent-color);
+    padding-left: 8px;
+}
+
+section .task-column .task p {
+    font-size: 0.95rem;
+    color: var(--secondary-text-color);
+    margin-bottom: 12px;
+    font-style: italic;
+    padding-left: 11px;
+}
+
+section .task-column .task button {
+    align-self: flex-end;
+    cursor: pointer;
+    padding: 4px 12px;
+    border: 1px solid #8b3f32;
+    border-radius: var(--border-radius-s);
+    background: var(--del-button-color);
+    color: #fdf0d5;
+    font-family: 'Courier New', monospace;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    box-shadow: 2px 2px 0 #5f2b21;
+    transition: all 0.2s ease;
+    position: relative;
+}
+
+section .task-column .task button:hover {
+    background: #c95c4a;
+    transform: translate(1px, 1px);
+    box-shadow: 1px 1px 0 #5f2b21;
+}
+
+section .task-column .task button:active {
+    transform: translate(2px, 2px);
+    box-shadow: none;
+}
+
+/* ===== MODAL - Retro Terminal Popup ===== */
+/* ===== MODAL - Retro Vintage (Fully Working) ===== */
+.add-new-task {
+    position: fixed;
+    height: 100vh;
+    width: 100vw;
+    top: 0;
+    left: 0;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.add-new-task.active {
+    display: flex;
+}
+
+.add-new-task .overlay {
+    position: absolute;
+    height: 100%;
+    width: 100%;
+    top: 0;
+    left: 0;
+    background-color: rgba(58, 44, 27, 0.7);
+    backdrop-filter: blur(3px);
+    z-index: 1;
+}
+
+.add-new-task .center {
+    background: #f5e9d8;
+    border: 3px double var(--border-color, #cbae8c);
+    border-radius: var(--border-radius-m, 6px);
+    padding: 30px 25px 25px 25px;  /* top, right, bottom, left */
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    position: relative;
+    z-index: 10;
+    width: 90%;
+    max-width: 450px;
+    box-shadow: 15px 15px 0 rgba(90, 60, 30, 0.2);
+    animation: modalSlideIn 0.3s ease;
+    margin: 20px;
+}
+
+/* Decorative header */
+.add-new-task .center::before {
+    content: "✧ TASK INPUT ✧";
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%) translateY(-50%);
+    background: #fdf0d5;
+    padding: 4px 20px;
+    font-size: 0.8rem;
+    color: #c87941;
+    font-family: 'Courier New', monospace;
+    letter-spacing: 2px;
+    border: 2px solid #cbae8c;
+    border-radius: 30px;
+    white-space: nowrap;
+    box-shadow: 3px 3px 0 rgba(90, 60, 30, 0.2);
+    line-height: 1.2;
+}
+
+@keyframes modalSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-20px) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.add-new-task .center input,
+.add-new-task .center textarea {
+    background: #fffcf0;
+    border: 1px solid #cbae8c;
+    color: #3a2c1b;
+    padding: 12px;
+    border-radius: 4px;
+    width: 100%;
+    font-family: 'Courier New', monospace;
+    font-size: 1rem;
+}
+
+.add-new-task .center textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.add-new-task .center button {
+    background: #e6d5b8;
+    border: 2px solid #cbae8c;
+    color: #3a2c1b;
+    padding: 12px 20px;
+    cursor: pointer;
+    font-family: 'Courier New', monospace;
+    font-size: 1rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    width: fit-content;
+    align-self: center;
+    margin-top: 10px;
+    min-width: 150px;
+    box-shadow: 5px 5px 0 #cbae8c;
+    transition: all 0.2s ease;
+    border-radius: 4px;
+}
+
+.add-new-task .center button:hover {
+    transform: translate(2px, 2px);
+    box-shadow: 3px 3px 0 #cbae8c;
+    background: #dccdb4;
+}
+
+.add-new-task .center button:active {
+    transform: translate(4px, 4px);
+    box-shadow: none;
+}
+
+/* ===== SCROLLBAR - Vintage Style ===== */
+.task-column::-webkit-scrollbar {
+    width: 8px;
+}
+
+.task-column::-webkit-scrollbar-track {
+    background: #e6d5b8;
+    border-left: 1px solid var(--border-color);
+}
+
+.task-column::-webkit-scrollbar-thumb {
+    background: #cbae8c;
+    border: 1px solid var(--border-color);
+}
+
+.task-column::-webkit-scrollbar-thumb:hover {
+    background: #b89a78;
+}
+
+/* ===== RESPONSIVE DESIGN - Maintaining Retro Vibe ===== */
+@media screen and (max-width: 992px) {
+    :root {
+        --nav-padding: 20px;
+        --section-padding: 20px;
+    }
+    
+    nav .left {
+        font-size: 1.8rem;
+    }
+}
+
+@media screen and (max-width: 768px) {
+    nav .left {
+        font-size: 1.5rem;
+        letter-spacing: 2px;
+    }
+    
+    nav button {
+        font-size: 0.9rem;
+        padding: 10px 15px;
+    }
+    
+    section .task-column .heading {
+        font-size: 1rem;
+    }
+}
+
+@media screen and (max-width: 576px) {
+    main {
+        height: auto;
+        min-height: 100vh;
+    }
+    
+    nav {
+        flex-direction: column;
+        align-items: stretch;
+        text-align: center;
+    }
+    
+    nav::before {
+        display: none;
+    }
+    
+    nav .left {
+        margin-left: 0;
+        font-size: 1.3rem;
+    }
+    
+    nav .right {
+        display: flex;
+        justify-content: center;
+    }
+    
+    nav button {
+        width: 100%;
+        max-width: 250px;
+    }
+    
+    section {
+        flex-direction: column;
+    }
+    
+    section .task-column {
+        width: 100%;
+        min-height: 250px;
+        max-height: 350px;
+    }
+    
+    .add-new-task .center {
+        padding: 20px;
+        width: 95%;
+    }
+    
+    .add-new-task .center button {
+        width: 100%;
+    }
+}
+
+@media screen and (max-width: 375px) {
+    nav .left {
+        font-size: 1.1rem;
+        letter-spacing: 1px;
+    }
+    
+    section .task-column .task h2 {
+        font-size: 1rem;
+    }
+}
+
+/* ===== VINTAGE TOUCHES ===== */
+
+/* Subtle grain texture on the whole page */
+body::after {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><filter id="noise"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="1" stitchTiles="stitch"/></filter><rect width="100" height="100" filter="url(%23noise)" opacity="0.05"/></svg>');
+    opacity: 0.1;
+    z-index: 9999;
+}
+
+/* CRT scanline effect */
+.scanline {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        to bottom,
+        transparent 50%,
+        rgba(0, 0, 0, 0.05) 50%
+    );
+    background-size: 100% 4px;
+    pointer-events: none;
+    z-index: 9998;
+    opacity: 0.2;
+}
