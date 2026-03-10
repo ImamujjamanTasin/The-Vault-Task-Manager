@@ -5,16 +5,15 @@
 }
 
 :root {
-    /* Retro Vintage Color Palette */
-    --bg-color: #fdf0d5;           /* Creamy paper background */
-    --primary-text-color: #3a2c1b;   /* Warm brown */
-    --secondary-text-color: #7d6b4a;  /* Muted olive brown */
-    --bg-button-color: #e6d5b8;       /* Vintage cream */
-    --del-button-color: #b84a3a;       /* Rustic red */
-    --column-bg: #f5e9d8;              /* Light parchment */
-    --task-bg: #fff7e8;                 /* Off-white paper */
-    --border-color: #cbae8c;            /* Aged border */
-    --accent-color: #c87941;            /* Warm terracotta */
+    --bg-color: #fdf0d5;           
+    --primary-text-color: #3a2c1b;  
+    --secondary-text-color: #7d6b4a;  
+    --bg-button-color: #e6d5b8;      
+    --del-button-color: #b84a3a;       
+    --column-bg: #f5e9d8;            
+    --task-bg: #fff7e8;                 
+    --border-color: #cbae8c;            
+    --accent-color: #c87941;           
     --shadow-color: rgba(90, 60, 30, 0.15);
     
     /* Padding Variables */
@@ -27,7 +26,7 @@
     --padding-2xl: 30px;
     --padding-3xl: 36px;
 
-    /* Border Radius - Slightly less round for vintage feel */
+    /* Border Radius */
     --border-radius-s: 3px;
     --border-radius-m: 6px;
     --border-radius-l: 9px;
@@ -55,7 +54,6 @@ main {
     flex-direction: column;
 }
 
-/* ===== NAVIGATION - Retro Terminal Style ===== */
 nav {
     padding: var(--nav-padding);
     display: flex;
@@ -142,7 +140,6 @@ nav button:active {
     box-shadow: none;
 }
 
-/* ===== BOARD SECTION ===== */
 section {
     padding: var(--section-padding);
     display: flex;
@@ -230,7 +227,6 @@ section .task-column .heading .right {
     box-shadow: inset 2px 2px 2px rgba(0,0,0,0.1);
 }
 
-/* ===== TASK CARDS - Vintage Paper Style ===== */
 section .task-column .task {
     background: var(--task-bg);
     border: 1px solid var(--border-color);
@@ -317,8 +313,6 @@ section .task-column .task button:active {
     box-shadow: none;
 }
 
-/* ===== MODAL - Retro Terminal Popup ===== */
-/* ===== MODAL - Retro Vintage (Fully Working) ===== */
 .add-new-task {
     position: fixed;
     height: 100vh;
@@ -350,7 +344,7 @@ section .task-column .task button:active {
     background: #f5e9d8;
     border: 3px double var(--border-color, #cbae8c);
     border-radius: var(--border-radius-m, 6px);
-    padding: 30px 25px 25px 25px;  /* top, right, bottom, left */
+    padding: 30px 25px 25px 25px;  
     display: flex;
     flex-direction: column;
     gap: 15px;
@@ -442,7 +436,6 @@ section .task-column .task button:active {
     box-shadow: none;
 }
 
-/* ===== SCROLLBAR - Vintage Style ===== */
 .task-column::-webkit-scrollbar {
     width: 8px;
 }
@@ -461,7 +454,6 @@ section .task-column .task button:active {
     background: #b89a78;
 }
 
-/* ===== RESPONSIVE DESIGN - Maintaining Retro Vibe ===== */
 @media screen and (max-width: 992px) {
     :root {
         --nav-padding: 20px;
@@ -551,9 +543,6 @@ section .task-column .task button:active {
     }
 }
 
-/* ===== VINTAGE TOUCHES ===== */
-
-/* Subtle grain texture on the whole page */
 body::after {
     content: "";
     position: fixed;
@@ -567,7 +556,6 @@ body::after {
     z-index: 9999;
 }
 
-/* CRT scanline effect */
 .scanline {
     position: fixed;
     top: 0;
